@@ -1,0 +1,81 @@
+@import '@fontsource-variable/urbanist/wght.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #10202b;
+  --color-muted: #4a5b66;
+  --color-surface: #f2f4f8;
+  --color-accent: #fd853a;
+  --color-accent-deep: #d9560a;
+  --color-accent-soft: #ffb273;
+  --font-sans: 'Urbanist Variable', sans-serif;
+  --animate-rise: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Dark section backdrop: warm corner glows over faint contour lines. */
+@utility bg-waves {
+  background:
+    radial-gradient(28rem 20rem at 0% 45%, rgb(253 133 58 / 0.45), transparent 70%),
+    radial-gradient(30rem 22rem at 100% 90%, rgb(253 133 58 / 0.4), transparent 70%),
+    repeating-radial-gradient(
+      ellipse 130% 70% at 15% 120%,
+      transparent 0 30px,
+      rgb(255 255 255 / 0.05) 31px 32px
+    ),
+    var(--color-ink);
+}
+
+/* Cuts a round corner out of an image so a 4rem arrow button can sit in it. */
+@utility notch {
+  mask: radial-gradient(circle at calc(100% - 2rem) calc(100% - 2rem), transparent 2.5rem, #000 2.55rem);
+}
